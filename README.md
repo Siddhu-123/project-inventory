@@ -1,81 +1,85 @@
 # Master Project & Skills Inventory
 
-[**View online**](https://siddhu-123.github.io/project-inventory/) · [**Download the PDF**](https://siddhu-123.github.io/project-inventory/Master_Project_and_Skills_Inventory.pdf)
+> A 21-page technical dossier and standalone web version cataloguing one author's projects, skill domains and career positioning.
 
-A publication-grade engineering dossier and master portfolio audit covering **15 Flagship Initiatives**, **38+ Validated Deliverables**, **14 Technical Skill Domains**, and **5 Targeted Career Positioning Profiles**.
+![LaTeX](https://img.shields.io/badge/LaTeX-008080?logo=latex&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![PDF](https://img.shields.io/badge/PDF-AD0C0C?logo=adobeacrobatreader&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-22272E?logo=githubpages&logoColor=white) ![MIT](https://img.shields.io/badge/license-MIT-brightgreen) ![Status](https://img.shields.io/badge/status-complete-brightgreen)
 
----
+[View online](https://siddhu-123.github.io/project-inventory/) · [Download the PDF](https://siddhu-123.github.io/project-inventory/Master_Project_and_Skills_Inventory.pdf)
 
-## Repository Structure
+## At a glance
 
-- `Master_Project_and_Skills_Inventory.pdf`: The official 21-page compiled PDF technical dossier.
-- `Master_Project_and_Skills_Inventory.tex`: Complete LaTeX source code typeset for XeLaTeX using modern cards, pill badges, and dual-column grids.
-- `Master_Project_and_Skills_Inventory.html`: Standalone responsive web version of the portfolio audit.
-- `build.sh`: 2-pass compilation script to rebuild the document with updated cross-references and page labels.
+| | |
+|---|---|
+| **What** | Engineering dossier: 15 flagship projects, 38+ deliverables, 14 skill domains, 5 career profiles |
+| **Stack** | LaTeX (XeLaTeX), HTML/CSS, Bash build script |
+| **Status** | Complete — published snapshot, dated September 2026 in the source |
+| **Run it** | Open `Master_Project_and_Skills_Inventory.html` in a browser |
 
----
+## Features
 
-## Recompilation Instructions
+- 15 flagship initiatives documented with evidence, status labels and empirical results.
+- A 14-domain technical skills matrix and 5 resume positioning profiles.
+- A separate honest audit of unfinished, partial and concept-only work.
+- Resume integrity guardrails listing claims that would overstate the evidence.
+- Two formats of the same dossier: a 21-page PDF and a standalone responsive HTML page.
+- `build.sh` runs XeLaTeX twice so cross-references and page counts settle.
+- GitHub Pages publishes the HTML as the index and ships the PDF alongside it.
 
-To compile the LaTeX source into the final publication PDF:
+## Progress
 
-```bash
-./build.sh
+| Area / Feature | Status | Notes |
+|---|---|---|
+| Dossier content and 21-page PDF | ✅ Done | Compiled from the LaTeX source with XeLaTeX |
+| Standalone HTML version and Pages deployment | ✅ Done | HTML is copied to `site/index.html` by the workflow |
+| Skills matrix, positioning profiles and integrity guardrails | ✅ Done | Sections 13 and 15 of the dossier |
+| Unfinished / concept work audit | ✅ Done | Section 12 records the honest status of each item |
+| CosyVoice 2: real reference audio and end-to-end WAV verification | 🚧 In progress | Marked prototype in the dossier; Hindi/Telugu experimental |
+| SiamFC: quantitative benchmarking on ground-truth datasets | 🚧 In progress | Tracking logic implemented; benchmark incomplete |
+| LJSpeech: acoustic model training and vocoder inference | ⏳ Planned | Data cleaning and text normalization done; training not executed |
+| English-Proficiency app: curriculum, backend and hosting | ⏳ Planned | React interface and Web Speech API demo only |
+
+## Quick start
+
+Prerequisites: a browser for the HTML version; a TeX distribution providing `xelatex` (the source uses `fontspec` and the Helvetica Neue / Menlo fonts) for the PDF.
+
+1. Read the web version: open `Master_Project_and_Skills_Inventory.html` in a browser.
+2. Rebuild the PDF: run `./build.sh` from the repository root.
+3. Or compile manually once: `xelatex -halt-on-error -output-directory=. Master_Project_and_Skills_Inventory.tex`.
+4. Use two passes when updating cross-references or page counts; this is what `build.sh` does.
+5. Deployment is automatic: pushing to `main` runs `.github/workflows/pages.yml` and publishes the HTML and PDF.
+
+## Project structure
+
+```text
+project-inventory/
+├── Master_Project_and_Skills_Inventory.tex   # LaTeX source of the dossier
+├── Master_Project_and_Skills_Inventory.pdf   # Compiled 21-page PDF
+├── Master_Project_and_Skills_Inventory.html  # Standalone responsive web version
+├── build.sh                                  # Two-pass XeLaTeX build script
+└── .github/workflows/pages.yml               # Pages deploy workflow
 ```
 
-Or manually with XeLaTeX:
+## Configuration
 
-```bash
-xelatex -halt-on-error -output-directory=. Master_Project_and_Skills_Inventory.tex
-```
+- The dossier labels each item with an evidence-based status: completed, progress, prototype or concept, explained in a guide near the start of the LaTeX source.
+- Evidence links pointing to local machine files were removed from this public copy, so some items are described without a link.
+- Projects with their own public repository are linked from the [portfolio](https://siddhu-123.github.io/portfolio/) rather than duplicated here.
+- The dossier explicitly frames SA Water work as literature-led research (not a deployed system), benchmark coursework as research models (not clinical deployment) and the NFT search work as a paper plus patent-style draft (not a granted patent).
 
----
+## Results
 
-## Flagship Initiatives Included
+Numbers below come from the dossier itself:
 
-1. **RGB-D Plant Segmentation & Lettuce Biomass Estimation** (`IoU: 0.982`, DeepLabV3+, ResNet34, 3D Geometry)
-2. **Accent-Adaptive Speech System** (`wav2vec2` fine-tuning, accent bottleneck adapter, SpeechT5 HiFi-GAN)
-3. **RLHF Alignment Comparison (PPO vs. DPO)** (Supervised fine-tuning, reward modeling, KL penalties, reward hacking analysis)
-4. **Image Deblurring & YOLOv8 Object Detection Under Degradation** (NAFNet vs. Richardson-Lucy restoration, `+3.86 dB PSNR`)
-5. **Blockchain NFT Marketplace & AI-Powered Multimodal Search** (Solidity, Hardhat, Sepolia, React, IPFS, CLIP visual & text search)
-6. **Roolie: Two-Wheeled Self-Balancing Social Robot** (PID balance control, Raspberry Pi Zero W, ESP32-CAM, OpenCV tracking)
-7. **SA Water Wastewater Sensor-Placement Optimization Capstone** (Graph network optimization, contamination dynamics)
-8. **Sisic Music: Interactive Web Audio Platform** (React turntable physics, Web Audio API, IndexedDB, yt-dlp / FFmpeg pipeline)
-9. **Cybersecurity Incident Post-Mortem & Enterprise Risk Assessment** (Log4Shell CVE-2021-44228, ACSC Essential Eight, NIST CSF)
-10. **SMARTGUARD: Unattended-Object Surveillance Architecture** (Multi-camera edge tracking, trajectory anomaly detection)
-11. **SimplProcure: Managed Supply-Chain & Manufacturing Marketplace** (B2B MaaS architecture, demand aggregation)
-12. **Multilingual Family-Recipe Zine Workflow & Hosted Web Application** (Telugu preservation, Next.js / Vinext, print-to-PDF)
-13. **Clicky for macOS (Apple MLX Edition)** (On-device vision-language cursor companion & autonomous agent, Qwen2-VL 4-bit, faster-whisper, Metal GPU)
-14. **WhatsApp Web Export Viewer & Client-Side Archive Browser** (Serverless client-side React 18, TypeScript, streaming JSZip, IndexedDB, Opus audio)
-15. **Secret Password Generator & DetPass** (Published Chrome Web Store extension & iOS SwiftUI app, stateless PBKDF2-HMAC-SHA256, crying-cat mask)
+- RGB-D plant segmentation: validation IoU ≈ 0.982 and F1 ≈ 0.991 (DeepLabV3+ with ResNet34).
+- Image deblurring: NAFNet improved PSNR by +3.86 dB over the compared restoration.
+- YOLOv8n detection: blurred mAP rose from 0.256 to 0.383 after fine-tuning; post-deblurring mAP rose from 0.373 to 0.520. CPU latency tradeoffs are documented in the report.
 
----
+## Tech stack
 
-## Technical Skill Domains (14 Categories)
+- LaTeX with XeLaTeX, `fontspec`, `tcolorbox`, `hyperref` and `fancyhdr` for the PDF.
+- Single-file HTML with embedded CSS and Google Fonts (Inter, JetBrains Mono) for the web version.
+- Bash for `build.sh`; GitHub Actions for deployment.
 
-- Programming & Query Languages (Python, TypeScript, Swift, Solidity, GDScript, C/C++, R, SQL)
-- Classical Machine Learning (LightGBM, Gradient Boosting, Huber, PCA, K-Means)
-- Deep Learning & Neural Architectures (PyTorch, Apple MLX, Metal GPU, TensorFlow, Qwen2-VL, 4-bit Quantization)
-- Reinforcement Learning & LLMs (PPO, DPO, SFT, Reward Modeling, KL Penalties, RAG)
-- Computer Vision (OpenCV, RGB-D Processing, NAFNet, Semantic Segmentation, CLIP)
-- Speech & Audio Processing (wav2vec2, faster-whisper, SpeechT5 & HiFi-GAN, Edge Neural TTS)
-- Web & Full-Stack Development (React 18, TypeScript, Vite, Chrome Extensions MV3, Tailwind CSS, JSZip)
-- Web3, Security & Cryptography (Solidity Smart Contracts, Hardhat, PBKDF2-HMAC-SHA256, Stateless KDF)
-- Robotics, Desktop & Game Systems (Raspberry Pi, PyQt6 GUI, AppleScript, Godot 4, ROS, RealSense)
-- Cybersecurity & SOC Operations (Splunk SIEM, Sysmon, Wazuh HIDS, MITRE ATT&CK, NIST CSF)
-- Data Science, Statistics & Research (R Tidyverse, Quarto, Log-Linear Models, Hypothesis Testing)
-- Software Engineering Practices (Git/GitHub, Atomic Commits, TDD, LaTeX, Model Checkpointing)
-- Project Management & UI/UX (Figma, UCD, PMBOK, WBS, Risk Registers, WCAG 2.1)
-- Responsible AI & Ethical Governance (Algorithmic Fairness, NIST AI RMF, EU AI Act, C2PA)
+## License
 
----
-
-## Notes
-
-- The online version is the HTML file, published with GitHub Pages. The PDF is the same dossier typeset with XeLaTeX (requires a TeX distribution with `xelatex`).
-- Evidence links that pointed to files on a local machine were removed from this public copy, so some items are described without a link.
-- Where a project has its own public repository, it is linked from the [portfolio](https://siddhu-123.github.io/portfolio/).
-
-## Licence
-
-Build tooling and LaTeX/HTML layout: MIT (see [LICENSE](LICENSE)). The text describes the author's own work; please do not republish it as your own.
+MIT. Build tooling and LaTeX/HTML layout are covered by [LICENSE](LICENSE); the text describes the author's own work.
